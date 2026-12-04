@@ -1,30 +1,43 @@
 const router = require('express').Router();
 
-const { signUp, getAllUsers, getOneUser, updateUser, Login, deleteUser, verifyEmail, forgotPassword, resetPassword,resendOTP ,changePassword} = require('../controllers/user')
+const {
+  signUp,
+  Login,
+  deleteUser,
+  verifyEmail,
+  forgotPassword,
+  resetPassword,
+  resendOTP,
+  changePassword,
+  getProfile,
+  updateProfile,
+uploadProfilePicture
+} = require('../controllers/user');
 
-const { authenticate } = require('../middleware/authorization')
+const upload = require('../middleware/multer');
+const { authenticate } = require('../middleware/authorization');
 
-router.post('/signup', signUp)
+const {
+  signUpValidation,
+  loginValidation,
+  forgotPasswordValidation,
+  resetPasswordValidation,
+  resendOTPValidation,
+  updateProfileValidation,
+  verifyEmailValidation,
+  changePasswordValidation,
+  deleteUserValidation,
+} = require('../middleware/validation');
 
-router.post('/login', Login)
-
-router.get('/getall', getAllUsers)
-
-router.get('/getone/:id', getOneUser)
-
-router.post('/forgotpassword', forgotPassword)
-
-router.post('/resetpassword', resetPassword)
-
-router.post('/verifyaccount', verifyEmail)
-
-router.put('/updateUser/:id', updateUser )
-
-router.post('/resendotp', resendOTP)
-
-router.post('/changepassword', authenticate, changePassword)
-
-
-router.delete('/deleteAsap/:id', deleteUser)
-
+router.post('/signup', signUpValidation, signUp);
+router.post('/login', loginValidation, Login);
+router.post('/forgotpassword', forgotPasswordValidation, forgotPassword);
+router.post('/resetpassword', resetPasswordValidation, resetPassword);
+router.post('/resendotp', resendOTPValidation, resendOTP);
+router.get('/profile', authenticate, getProfile);
+router.patch('/updateprofile', authenticate, updateProfileValidation, updateProfile);
+router.post('/verifyaccount', verifyEmailValidation, verifyEmail);
+router.post('/changepassword', authenticate, changePasswordValidation, changePassword);
+router.delete('/deleteAsap/:id', deleteUserValidation, deleteUser);
+router.patch('/uploadprofilepicture', authenticate, upload.single('profilePicture'), uploadProfilePicture);
 module.exports = router;

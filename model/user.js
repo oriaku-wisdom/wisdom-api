@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const userSchema = new mongoose.Schema({
   fullName: {
     type: String,
@@ -10,28 +9,21 @@ const userSchema = new mongoose.Schema({
     required: true,
     unique: true
   },
-  gender: {
-    type: String,
-    required: true
-  },
-  status: {
-    type: String,
-   enum: ['active', 'suspended', 'deleted', 'inactive'],
-    default: 'inactive'
-  },
     password: {
     type: String,
     required: true
-  },
-  age: {
-    type: Number,
-    required: true
-  },
-  posts: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Posts'
-  }],
-isVerified : {
+  }, 
+        profilePicture: {
+      fileUrl: {
+        type: String,
+        default: null,
+      },
+      fileId: {
+        type: String,
+        default: null,
+      },
+    },
+      isVerified : {
   type: Boolean,
   default: false
 },
@@ -39,8 +31,9 @@ otp: {
   type: String
 },
   otpExpiresAt: {
-  type: Date,
+  type: Date
 }
+        
 }, {
   timestamps: true
 });
